@@ -4,7 +4,7 @@ import { CreateItemDto } from './dto/create-item.dto';
 import { UpdateItemDto } from './dto/update-item.dto';
 import { getBudget } from 'utils/budget';
 
-@Controller('items')
+@Controller('/transactions/purchase')
 export class ItemsController {
   constructor(private readonly itemsService: ItemsService) {}
 
