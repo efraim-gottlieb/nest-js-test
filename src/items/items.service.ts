@@ -7,27 +7,29 @@ import { getItems, updateItems } from 'utils/items';
 
 @Injectable()
 export class ItemsService {
-  create(createItemDto: CreateItemDto) {
-    createItemDto.purchases.forEach(async (item) => {
+  async create(createItemDto: CreateItemDto) {
+    const result: object[] = []
+    for (let i = 0 ; i!= createItemDto.purchases.length; i++){
+      const item = createItemDto.purchases[i]
       item.hasImage = false
       const { pricePerUnit, quantity, id } = item
       const budget = await getBudget()
       const totalPrice = pricePerUnit * quantity
-      if (totalPrice > budget) return 'There is not enough money.'
-
-      const items = await getItems()
-      if (items.map((i) => i.id).includes(id)) {
-        const itemIndex = items.findIndex((i) => i.id === id)
-        items[itemIndex].quantity += quantity
-        await updateBudget(budget - totalPrice)
-        await updateItems(items)
-      } else {
-        items.push(item)
+      if (totalPrice <= budget) {
+        
+        const items = await getItems()
+        if (items.map((i) => i.id).includes(id)) {
+          const itemIndex = items.findIndex((i) => i.id === id)
+          items[itemIndex].quantity += quantity
+        } else {
+          items.push(item)
+        }
+        result.push({id, newQuantity: quantity, spent: totalPrice})
         await updateBudget(budget - totalPrice)
         await updateItems(items)
       }
-    })
-    return 'This action adds a new item';
-  }
+    }
+{    return {result}
+}  }
 
 }
