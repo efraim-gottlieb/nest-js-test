@@ -8,6 +8,9 @@ import { getItems, updateItems } from 'utils/items';
 @Injectable()
 export class ItemsService {
   async create(createItemDto: CreateItemDto) {
+    if (await getBudget() === 0 || createItemDto.purchases.map((i) => i.pricePerUnit * i.quantity).reduce((a, b) => a + b, 0) > await getBudget()) {
+      return 'not enough budget'
+    }
     const result: object[] = []
     for (let i = 0; i != createItemDto.purchases.length; i++) {
       const item = createItemDto.purchases[i]
