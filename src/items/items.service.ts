@@ -33,5 +33,7 @@ export class ItemsService {
       return { result }
     }
   }
-
+  async checkImage(body) { 
+    
+  }
 }

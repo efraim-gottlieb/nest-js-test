@@ -6,11 +6,22 @@ import { getBudget } from 'utils/budget';
 
 @Controller('/transactions/purchase')
 export class ItemsController {
-  constructor(private readonly itemsService: ItemsService) {}
+  constructor(private readonly itemsService: ItemsService) { }
 
-  @Post()
+  @Post('')
   async create(@Body() createItemDto: CreateItemDto) {
     return this.itemsService.create(createItemDto);
+  }
+
+}
+
+@Controller(' /images/check/')
+export class ImageController {
+  constructor(private readonly itemsService: ItemsService) { }
+
+  @Post(':itemId')
+  async create(@Body() body) {
+    return this.itemsService.checkImage(body);
   }
 
 }
